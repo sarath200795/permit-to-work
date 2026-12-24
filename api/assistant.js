@@ -1,9 +1,12 @@
-// Vercel Serverless Function — AI fallback for the Permit to Work Safety Bot
-// ("Sam"). The API key stays server-side (set GEMINI_API_KEY in Vercel env, NOT a
-// VITE_* var, so it is never shipped to the browser). The client posts a
-// question + a compact, data-only snapshot of the org's permit figures; we ask
-// the LLM to answer briefly using ONLY that data. If no key is configured or the
-// upstream fails, we return a non-200 so the client cleanly falls back to rules.
+// Serverless AI fallback for the Permit to Work Safety Bot ("Sam").
+// Firebase Hosting does not serve this handler yet; it will be ported to a
+// Firebase Cloud Function later. Until then the client calls /api/assistant and
+// cleanly falls back to the in-app rule engine when the endpoint is unavailable.
+// The API key stays server-side (GEMINI_API_KEY, NOT a VITE_* var, so it is
+// never shipped to the browser). The client posts a question + a compact,
+// data-only snapshot of the org's permit figures; we ask the LLM to answer
+// briefly using ONLY that data. If no key is configured or the upstream fails,
+// we return a non-200 so the client cleanly falls back to rules.
 //
 // Default provider: Google Gemini (free tier). To use OpenAI instead, set
 // OPENAI_API_KEY and swap the call in `askOpenAI` below (template provided).
